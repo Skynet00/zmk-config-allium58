@@ -9,6 +9,15 @@
 #include <dt-bindings/zmk/keys.h>
 
 / {
+    behaviors {
+        td_lshift_caps: tap_dance_left_shift_caps {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LEFT_SHIFT>, <&kp CAPSLOCK>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -16,7 +25,7 @@
             bindings = <
 &gresc          &kp N1  &kp N2  &kp N3     &kp N4        &kp N5                         &kp N6  &kp N7    &kp N8     &kp N9   &kp N0    &kp EQUAL
 &kp TAB         &kp Q   &kp W   &kp E      &kp R         &kp T                          &kp Y   &kp U     &kp I      &kp O    &kp P     &kp MINUS
-&kp LEFT_SHIFT  &kp A   &kp S   &kp D      &kp F         &kp G                          &kp H   &kp J     &kp K      &kp L    &kp SEMI  &kp SQT
+&td_lshift_caps &kp A   &kp S   &kp D      &kp F         &kp G                          &kp H   &kp J     &kp K      &kp L    &kp SEMI  &kp SQT
 &kp LEFT_WIN    &kp Z   &kp X   &kp C      &kp V         &kp B   &kp LBKT     &kp RBKT  &kp N   &kp M     &kp COMMA  &kp DOT  &kp FSLH  &kp RIGHT_SHIFT
                                 &kp LCTRL  &kp LEFT_ALT  &mo 1   &kp SPACE    &kp RET   &mo 2   &kp BSPC  &kp RIGHT_WIN
             >;
@@ -25,20 +34,20 @@
         lower_layer {
             bindings = <
 &bt BT_CLR    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                         &trans        &trans        &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp PLUS
-&kp GRAVE  &kp N1  &kp N2  &kp N3   &kp N4   &kp N5                        &kp N6  &kp N7  &kp N8        &kp N9                &kp N0                 &kp MINUS
-&kp F1     &kp F2  &kp F3  &kp F4   &kp F5   &kp F6                        &kp PERIOD    &kp N4  &kp N5        &kp NUMBER_6          &kp ENTER              &kp PAGE_UP
-&kp F7     &kp F8  &kp F9  &kp F10  &kp F11  &kp F12  &kp HOME    &kp END  &kp N0        &kp N1  &kp N2  &kp N3          &kp SLASH              &kp BACKSLASH
-                           &trans   &trans   &trans   &trans      &trans   &trans        &kp DEL        &trans
+&kp GRAVE     &kp N1        &kp N2        &kp N3        &kp N4        &kp N5                               &kp N6        &kp N7        &kp N8        &kp N9                &kp N0                 &kp MINUS
+&kp F1        &kp F2        &kp F3        &kp F4        &kp F5        &kp F6                               &kp PERIOD    &kp N4        &kp N5        &kp NUMBER_6          &kp ENTER              &kp PAGE_UP
+&kp F7        &kp F8        &kp F9        &kp F10       &kp F11       &kp F12       &kp HOME    &kp END    &kp N0        &kp N1        &kp N2        &kp N3                &kp SLASH              &kp BACKSLASH
+                                          &trans        &trans        &trans        &trans      &trans     &trans        &kp DEL       &trans
             >;
         };
 
         raise_layer {
             bindings = <
-&trans     &trans  &trans  &trans   &trans   &trans                          &trans     &trans          &trans          &trans        &trans           &kp PRINTSCREEN
-&kp GRAVE     &kp EXCL      &kp AT        &kp HASH      &kp DOLLAR    &kp PRCNT                            &kp CARET  &kp AMPS        &kp ASTRK       &kp LPAR      &kp RPAR         &kp TILDE
-&kp F1        &kp F2        &kp F3        &kp F4        &kp F5        &kp F6                               &kp F7     &kp F8          &kp F9          &kp F10       &kp F11          &kp F12
-&trans  &kp LC(Z)     &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp C_AC_PROPS  &kp HOME    &kp END  &trans     &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &kp PIPE
-                                          &trans        &trans        &trans          &trans      &trans   &trans     &kp DEL          &trans
+&trans     &trans     &trans     &trans     &trans     &trans                          &trans     &trans          &trans          &trans        &trans           &kp PRINTSCREEN
+&kp GRAVE  &kp EXCL   &kp AT     &kp HASH   &kp DOLLAR &kp PRCNT                       &kp CARET  &kp AMPS        &kp ASTRK       &kp LPAR      &kp RPAR         &kp TILDE
+&kp F1     &kp F2     &kp F3     &kp F4     &kp F5     &kp F6                          &kp F7     &kp F8          &kp F9          &kp F10       &kp F11          &kp F12
+&trans     &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp C_AC_PROPS  &kp HOME  &kp END  &trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &kp PIPE
+                                 &trans     &trans     &trans          &trans    &trans   &trans  &kp DEL         &trans
             >;
         };
     };
