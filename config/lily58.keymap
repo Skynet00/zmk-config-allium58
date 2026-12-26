@@ -7,6 +7,7 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
 / {
@@ -44,11 +45,11 @@
 
         raise_layer {
             bindings = <
-&trans     &trans    &trans  &trans    &trans      &trans                       &trans     &trans          &trans          &kp INSERT    &kp DEL          &kp PRINTSCREEN
-&kp GRAVE  &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PRCNT                    &kp CARET  &kp AMPS        &kp ASTRK       &kp LPAR      &kp RPAR         &kp TILDE
-&kp F1     &kp F2    &kp F3  &kp F4    &kp F5      &kp F6                       &kp F7     &kp F8          &kp F9          &kp F10       &kp F11          &kp F12
-&trans     &trans    &trans  &trans    &trans      &trans     &trans    &trans  &trans     &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &kp PIPE
-                             &trans    &trans      &trans     &trans    &trans  &trans     &kp DEL         &trans
+&trans     &trans    &trans  &trans    &trans      &trans                       &out OUT_BLE  &out OUT_USB    &studio_unlock  &kp INSERT    &kp DEL          &kp PRINTSCREEN
+&kp GRAVE  &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PRCNT                    &kp CARET     &kp AMPS        &kp ASTRK       &kp LPAR      &kp RPAR         &kp TILDE
+&kp F1     &kp F2    &kp F3  &kp F4    &kp F5      &kp F6                       &kp F7        &kp F8          &kp F9          &kp F10       &kp F11          &kp F12
+&trans     &trans    &trans  &trans    &trans      &trans     &trans    &trans  &trans        &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &kp PIPE
+                             &trans    &trans      &trans     &trans    &trans  &trans        &kp DEL         &trans
             >;
         };
     };
